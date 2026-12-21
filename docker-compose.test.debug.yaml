@@ -1,5 +1,0 @@
-services:
-  ffc-doc-statement-generator:
-    command: npm run test:debug
-    ports:
-      - "9288:9229"
