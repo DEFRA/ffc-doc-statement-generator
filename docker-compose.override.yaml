@@ -7,6 +7,8 @@ services:
       target: development
     image: ffc-doc-statement-generator-development
     container_name: ffc-doc-statement-generator-development
+    ports:
+      - "127.0.0.1:3024:3024"
     volumes:
       - ./app:/home/node/app
       - ./package.json:/home/node/package.json:ro
