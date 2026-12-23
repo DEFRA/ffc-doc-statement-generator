@@ -8,6 +8,10 @@ services:
     depends_on:
       - ffc-doc-statement-azurite
       - ffc-doc-statement-generator-postgres
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
     environment:
       APPINSIGHTS_CLOUDROLE: ffc-doc-statement-generator-local
       APPLICATIONINSIGHTS_CONNECTION_STRING: ${APPLICATIONINSIGHTS_CONNECTION_STRING}
@@ -46,6 +50,8 @@ services:
 
   ffc-doc-statement-generator-postgres:
     image: postgres:16.5-alpine
+    security_opt:
+      - no-new-privileges:true
     environment:
       POSTGRES_DB: ffc_doc_statement_generator
       POSTGRES_PASSWORD: ppp
@@ -54,5 +60,7 @@ services:
   ffc-doc-statement-azurite:
     image: mcr.microsoft.com/azure-storage/azurite:3.35.0
     command: "azurite-blob --skipApiVersionCheck --blobHost 0.0.0.0"
+    security_opt:
+      - no-new-privileges:true
     labels:
       com.docker.compose.pay.role: ffc-doc-statement-azurite
